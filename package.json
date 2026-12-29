@@ -1,0 +1,1 @@
+{"name":"buyer-request-cabinet-demo","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node preview.mjs","test":"node --test tests.mjs"},"engines":{"node":">=18"}}

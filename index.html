@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Учебный прототип кабинета покупателя: статусы заявки, подобранные товары, счёт.">
+<title>Заявка 853933 · Кабинет покупателя</title>
+<link rel="stylesheet" href="./styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231746e8'/%3E%3Cpath d='M13 18h38v28H13zM13 29h38M31 18v28' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M5 8.5 14 4l9 4.5v11L14 24 5 19.5v-11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m5 8.5 9 5 9-5M14 13.5V24M9.5 6.3l9 4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span>Кабинет <b>покупателя</b><small>УЧЕБНЫЙ ПРОТОТИП</small></span></a>
+<div class="account"><span class="avatar" aria-hidden="true">УП</span><span>Учебный покупатель<small>Организация</small></span></div>
+</div></header>
+<main id="main">
+<div class="page-top"><div><p class="eyebrow">ЗАКУПКИ / МОЯ ЗАЯВКА</p><h1>Заявка <span id="order-number">№853933</span></h1><p class="muted">От подбора товаров до получения заказа.</p></div>
+<div class="demo-control"><label for="scenario">Сценарий демонстрации</label><select id="scenario"><option value="matching">Подбор · исходные данные</option><option value="received">Заявка получена</option><option value="offer">Предложение готово</option><option value="prepare">Готовим отгрузку</option><option value="shipped">Отгружено</option></select><p>Переключение не меняет реальные данные.</p></div></div>
+<div id="error" hidden role="alert" class="notice error">Не удалось загрузить учебную заявку. Обновите страницу или запустите приложение через локальный HTTP-сервер.</div>
+<div id="content" aria-busy="true">
+<section class="overview" aria-label="Обзор заявки">
+<article class="card flow-card"><div class="section-kicker">ХОД ОБРАБОТКИ</div><div class="flow-title"><h2 id="state-title">Подбираем товары</h2><span class="badge" id="state-badge">В работе</span></div><p class="state-description" id="state-description"></p>
+<div class="steps" id="steps" aria-label="Этапы обработки"></div>
+<div class="action-box" aria-live="polite"><div class="action-icon" aria-hidden="true">→</div><div><div id="action-title" class="action-title"></div><p id="action-text"></p></div></div>
+</article>
+<article class="card summary-card"><div class="section-kicker">СУММА И ОПЛАТА</div><div class="summary-label">Подобранные позиции</div><div class="total" id="total">—</div><span class="badge payment" id="payment-badge">Не оплачен</span><div class="matched-row"><span><strong id="matched-count">—</strong> позиций подобрано</span><span id="progress-value">—</span></div><div class="progress" role="progressbar" aria-label="Подбор товаров" aria-valuemin="0" aria-valuemax="10" aria-valuenow="9"><span id="progress"></span></div><p id="total-note" class="summary-note"></p><a id="invoice-button" class="button primary" href="./invoice-demo.pdf" download="invoice-DEMO-853933.pdf"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 3v9m-4-4 4 4 4-4M4 13v3h12v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Скачать счёт PDF</a><p class="invoice-note">Учебный счёт · не для оплаты</p>
+</article></section>
+<section class="card items-card"><div class="items-head"><div><div class="section-kicker">СОСТАВ ЗАЯВКИ</div><h2>Товарные позиции <span class="count-pill" id="item-count">10</span></h2><p class="muted">Сравните запрошенные товары и предложения поставщика.</p></div><div class="filters" role="group" aria-label="Фильтр позиций"><button class="filter active" data-filter="all" type="button" aria-pressed="true">Все <span>10</span></button><button class="filter" data-filter="matched" type="button" aria-pressed="false">Подобраны <span>9</span></button><button class="filter" data-filter="pending" type="button" aria-pressed="false">В подборе <span>1</span></button></div></div>
+<div class="table-wrap"><table><caption class="sr-only">Сопоставление запрошенных и предложенных товаров, стоимость и сроки отгрузки</caption><thead><tr><th scope="col">№</th><th scope="col">Ваш запрос / предложение</th><th scope="col">Кол-во</th><th scope="col">Цена за ед.</th><th scope="col">Сумма</th><th scope="col">Срок отгрузки</th><th scope="col">Статус</th></tr></thead><tbody id="lines"></tbody></table></div>
+<div class="table-footer"><p id="filter-info"></p><div><span>Итого по оценённым позициям</span><strong id="table-total">—</strong><small>Позиция в подборе не включена.</small></div></div></section>
+<section class="details-grid"><article class="card info-card"><div class="section-kicker">ДАННЫЕ ПОКУПАТЕЛЯ</div><h2>Реквизиты плательщика</h2><dl id="payer-info"></dl><p class="info-note">Реквизиты вымышленные и используются только для демонстрации.</p></article><article class="card info-card"><div class="section-kicker">ДОКУМЕНТЫ</div><h2>Счёт к заявке</h2><div class="document"><span class="pdf-icon">PDF</span><div><strong id="invoice-number">DEMO-853933</strong><p>Счёт по 9 подобранным позициям</p></div></div><a class="button secondary" href="./invoice-demo.pdf" download="invoice-DEMO-853933.pdf">Скачать учебный PDF <span aria-hidden="true">↓</span></a><p class="info-note" id="invoice-explanation">Итог включает только подобранные товары. Счёт будет обновлён после завершения подбора.</p></article></section>
+</div>
+<footer>Учебный интерфейс · Все данные вымышлены · Платёжные операции недоступны</footer></main>
+<script type="module" src="./app.js"></script>
+</body></html>
